@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #111114;
+    color: #F4F4F6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Textura oficial Amarelo Ouro com ondas fluidas douradas + grão fosco (inspirada na logo e artes da Cruel Games) */
+.cruel-gold-canvas {
+  background-color: #F5D027;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'%3E%3Cpath d='M-80 120 C 260 20, 420 280, 780 150 C 1080 40, 1280 240, 1520 110 L 1520 340 C 1220 430, 960 220, 660 360 C 360 490, 140 280, -80 390 Z' fill='%23E3B318' fill-opacity='0.52'/%3E%3Cpath d='M-60 490 C 310 380, 560 580, 920 450 C 1180 360, 1340 500, 1520 420 L 1520 660 L -60 660 Z' fill='%23D9A412' fill-opacity='0.38'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: cover, 200px 200px;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Textura escura fosca inspirada nas prateleiras e painéis pretos da loja */
+.cruel-dark-canvas {
+  background-color: #111114;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(245, 208, 39, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(200, 22, 29, 0.08) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
